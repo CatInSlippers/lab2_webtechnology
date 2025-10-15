@@ -1,15 +1,18 @@
-(function () {
-    const names = ["Bill", "John", "Jen", "Jason", "Paul", "Frank", "Steven", "Larry", "Paula", "Laura", "Jim"];
-    console.log("--- Результат першого завдання (фільтрація за першою літерою 'j') ---");
+import speakHello from './SpeakHello.js';
+import speakGoodBye from './SpeakGoodBye.js';
 
+{
+    const names = ["Bill", "John", "Jen", "Jason", "Paul", "Frank", "Steven", "Larry", "Paula", "Laura", "Jim"];
+
+    console.log("--- Результат першого завдання (фільтрація за першою літерою 'j') ---");
     for (const name of names) {
-        const firstLetter = name.charAt(0).toLowerCase();
-        if (firstLetter === 'j') {
-            byeSpeaker.speak(name);
+        if (name.charAt(0).toLowerCase() === 'j') {
+            speakGoodBye(name)
         } else {
-            helloSpeaker.speak(name);
+            speakHello(name);
         }
     }
+
 
     // --- ДОДАТКОВИЙ ФУНКЦІОНАЛ ---
     console.log("\n--- Результат другого завдання (додаткова фільтрація) ---");
@@ -20,10 +23,12 @@
         // Kills = кількість 'j', Errors = кількість 'a'; Total Attack Attempts = кількість букв у імені.
         const hp = Math.abs([...name.toLowerCase()].filter(letter => letter === 'j').length - [...name.toLowerCase()].filter(letter => letter === 'a').length) / name.length;
         if (hp === 0) {
-            helloSpeaker.speak(name);
+            console.log(hp);
+            speakHello(name)
         } else {
-            byeSpeaker.speak(name);
+            console.log(hp);
+            speakGoodBye(name);
         }
     }
+}
 
-})();

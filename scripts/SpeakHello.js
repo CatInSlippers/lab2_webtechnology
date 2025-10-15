@@ -1,8 +1,4 @@
-(function (window) {
-    const helloSpeaker = {};
-    var speakWord = "Hello";
-    helloSpeaker.speak = function (name) {
-        console.log(speakWord + " " + name);
-    };
-    window.helloSpeaker = helloSpeaker;
-})(window);
+export default function speak(name) {
+    const speakWord = "Hello";
+    console.log(speakWord + " " + name);
+}
